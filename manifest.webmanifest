@@ -1,0 +1,13 @@
+{
+  "name": "Jetping – Flying reminders",
+  "short_name": "Jetping",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#fbfaf7",
+  "background_color": "#fbfaf7",
+  "icons": [
+    {"src":"./assets/icon-192.png","type":"image/png","sizes":"192x192"},
+    {"src":"./assets/icon-512.png","type":"image/png","sizes":"512x512"}
+  ]
+}

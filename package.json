@@ -1,0 +1,63 @@
+{
+  "name": "jetping-desktop",
+  "productName": "Jetping",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An animated reminder companion for your desktop.",
+  "author": "Jetping",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir --publish never",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.jetping.companion",
+    "asar": true,
+    "files": [
+      "*.cjs",
+      "overlay.*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../public",
+        "to": "web"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "../public/assets/icon-512.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "../public/assets/icon-512.png",
+      "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "../public/assets/icon-512.png",
+      "category": "Utility",
+      "syncDesktopName": true
+    },
+    "artifactName": "Jetping-${version}-${os}-${arch}.${ext}",
+    "toolsets": {
+      "appimage": "1.0.3"
+    }
+  },
+  "desktopName": "jetping-desktop.desktop"
+}

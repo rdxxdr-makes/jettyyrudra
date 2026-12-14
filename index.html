@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#fcfaf7" />
+    <meta
+      name="description"
+      content="Give Jettyrudra a task and a time. Your little flying robot will bring you a reminder. No account needed."
+    />
+    <title>Jetping • Your flying reminder buddy</title>
+    <link rel="icon" href="./assets/mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preload" href="./assets/jakarta.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/jet.webp" as="image" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap bar">
+        <div class="logo"><img src="./assets/mark.svg" width="38" height="38" alt="" />Jetping</div>
+        <nav aria-label="Companion controls">
+          <button class="navButton web" id="desktop" aria-label="Desktop app">
+            <i data-icon="laptop"></i><span>Desktop app</span>
+          </button>
+          <button class="pill web" id="alerts">
+            <i data-icon="bell" data-size="17"></i><span>Enable alerts</span>
+          </button>
+          <span class="sep web"></span>
+          <button class="bare" id="audio" aria-label="Sound" title="Sound">
+            <i data-icon="volume" data-size="21"></i>
+          </button>
+          <button class="bare" id="settings" aria-label="Settings" title="Settings">
+            <i data-icon="tune" data-size="22"></i>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="opening" aria-label="Create a reminder">
+        <div class="stage">
+          <div class="scene">
+            <img class="sky" src="./assets/sky.svg" alt="" />
+            <div class="jetShadow"></div>
+            <div class="idle">
+              <div class="fire f1"></div>
+              <div class="fire f2"></div>
+              <img
+                src="./assets/jet.webp"
+                alt="Jettyrudra, a little red flying robot with cat ears"
+                draggable="false"
+              />
+            </div>
+            <div class="speech">Hey, I’m <br />Jettyrudra! <span aria-hidden="true">👋</span></div>
+          </div>
+          <div class="stageActions">
+            <button id="preview" class="pill"><i data-icon="play" data-size="15"></i>Preview reminder</button>
+            <button id="pin" class="navButton web" title="Open an always-on-top mini window">
+              <i data-icon="mini" data-size="18"></i><span>Float Jettyrudra</span>
+            </button>
+          </div>
+        </div>
+        <form id="composer" class="card">
+          <div class="formHead">
+            <h1>
+              <span id="titleText">Set a reminder</span
+              ><svg
+                aria-hidden="true"
+                width="30"
+                height="30"
+                viewBox="0 0 30 30"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="3.3"
+              >
+                <path d="M5 12 8 3m5 14 10-9m-6 17 10-1" />
+              </svg>
+            </h1>
+            <button class="bare" type="button" id="cancelEdit" aria-label="Cancel edit" hidden>
+              <i data-icon="close"></i>
+            </button>
+          </div>
+          <p id="tagline">Jettyrudra will fly in when it’s time.</p>
+          <label for="task">Remind me to</label>
+          <input
+            type="text"
+            maxlength="100"
+            id="task"
+            placeholder="What do you want to remember?"
+            required
+            autocomplete="off"
+          />
+          <div class="suggestions">
+            <button type="button" data-task="Drink water">
+              <i data-icon="water" data-size="16"></i>Drink water
+            </button>
+            <button type="button" data-task="Stretch">
+              <i data-icon="stretch" data-size="16"></i>Stretch
+            </button>
+            <button type="button" data-task="Take a break">
+              <i data-icon="cup" data-size="16"></i>Take a break
+            </button>
+          </div>
+          <div class="when">
+            <span class="label">When</span>
+            <div class="mode" id="timing" role="group" aria-label="Schedule type">
+              <button type="button" data-mode="delay" aria-pressed="true">In</button>
+              <button type="button" data-mode="clock" aria-pressed="false">At time</button>
+            </div>
+          </div>
+          <div id="delay" role="group" aria-label="Time from now">
+            <button type="button" data-min="5">5 min</button>
+            <button type="button" data-min="15" aria-pressed="true">15 min</button>
+            <button type="button" data-min="30">30 min</button>
+            <button type="button" data-min="60">1 hour</button>
+            <button type="button" data-min="0">Custom</button>
+          </div>
+          <div class="row" id="custom" hidden>
+            <input
+              id="amount"
+              type="number"
+              value="1"
+              min="1"
+              max="525600"
+              step="1"
+              aria-label="Delay amount"
+              required
+            />
+            <div class="select">
+              <select id="unit" aria-label="Delay unit">
+                <option value="1">Minutes</option>
+                <option value="60">Hours</option>
+                <option value="1440">Days</option></select
+              ><i data-icon="down" data-size="16"></i>
+            </div>
+          </div>
+          <div class="row" id="clock" hidden>
+            <input id="date" aria-label="Reminder date" type="date" required />
+            <input id="time" aria-label="Reminder time" type="time" required />
+          </div>
+          <div class="repeat">
+            <label for="repeat"><i data-icon="repeat" data-size="17"></i>Repeat</label>
+            <div class="select inline">
+              <select id="repeat">
+                <option value="0">Never</option>
+                <option value="15">Every 15 min</option>
+                <option value="30">Every 30 min</option>
+                <option value="60">Every hour</option>
+                <option value="120">Every 2 hours</option>
+                <option value="daily">Daily</option>
+                <option value="weekdays">Weekdays</option>
+                <option value="weekly">Weekly</option>
+                <option value="custom">Custom interval</option></select
+              ><i data-icon="down" data-size="16"></i>
+            </div>
+          </div>
+          <div class="row" id="interval" hidden>
+            <label for="frequency">Every</label>
+            <input id="frequency" type="number" min="1" max="525600" step="1" required value="45" /><span
+              >minutes</span
+            >
+          </div>
+          <p id="error" role="alert" hidden></p>
+          <button type="submit" class="primary" id="submit">
+            <i data-icon="ring" data-size="20"></i><span>Set reminder</span>
+          </button>
+        </form>
+      </section>
+      <section class="schedule" aria-label="My reminders">
+        <div class="listHead">
+          <h2>My reminders <span id="count">0</span></h2>
+          <div id="tabs" class="mode" role="group" aria-label="View reminders">
+            <button data-tab="items" aria-pressed="true">Upcoming</button>
+            <button data-tab="history" aria-pressed="false">Completed</button>
+          </div>
+        </div>
+        <div id="list"></div>
+        <div class="foot"><span id="note"></span><button id="clear" hidden>Clear history</button></div>
+      </section>
+    </main>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <div class="formHead">
+        <h2 id="panelTitle">Settings</h2>
+        <button class="bare" id="close" aria-label="Close"><i data-icon="close" data-size="22"></i></button>
+      </div>
+      <div id="panelBody"></div>
+    </dialog>
+    <div id="fly" class="layer" aria-live="polite"></div>
+    <div id="message" role="status" hidden></div>
+  </body>
+</html>
